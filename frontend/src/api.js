@@ -12,7 +12,10 @@ export async function api(path, opts = {}) {
   }
   if (!res.ok) {
     const msg = (data && (data.detail || data.message)) || text || res.statusText;
-    throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+    const err = new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+    err.status = res.status;
+    err.data = data;
+    throw err;
   }
   return data;
 }

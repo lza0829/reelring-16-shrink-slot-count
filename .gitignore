@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / 前端构建产物
+frontend/node_modules/
+frontend/dist/
+
+# 本地运行数据库与 WAL 旁车文件（容器内走 /data 卷）
+data/*.db
+data/*.db-wal
+data/*.db-shm
+*.db-journal
+
+# 系统/编辑器
+.DS_Store

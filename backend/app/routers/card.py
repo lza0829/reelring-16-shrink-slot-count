@@ -29,6 +29,24 @@ class RuleIn(BaseModel):
     full_policy: str
 
 
+class SlotCountIn(BaseModel):
+    camera_id: int
+    slot_count: int
+
+
+@router.post("/卡面/槽数")
+def set_slot_count(body: SlotCountIn):
+    """卡面改槽入口：唯一裁决在 app.services.card_slots.change_slot_count。
+
+    高槽号上还有在册段时返回 409 并整笔回滚（槽数不动、段与索引原样）；
+    同值 no-op；改大或无高槽段的改小才提交。
+    """
+    from app.services.card_slots import change_slot_count
+
+    with db() as conn:
+        return change_slot_count(conn, body.camera_id, body.slot_count)
+
+
 @router.get("/环规")
 def get_rules():
     with db() as conn:
